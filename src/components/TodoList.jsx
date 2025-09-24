@@ -1,3 +1,6 @@
+// HOOKS 
+import { useState } from "react";
+import { TodosContext } from "../contexts/TodosContext";
 import React, { useContext } from "react";
 
 // UUID 
@@ -18,62 +21,20 @@ import TextField from '@mui/material/TextField';
 // Components
 import Todo from "./Todo";
 
-// HOOKS 
-import { useState } from "react";
-import { TodosContext } from "../contexts/TodosContext";
+
 
 
 
 function TodoList() {
-
-    // const initialTodos = [   //at the app 
-    //     { id: uuidv4(), title: "The first mission", details: "Details of the first mission", iscompleted: true },
-    //     { id: uuidv4(), title: "The second mission", details: "Details of the second mission", iscompleted: false },
-    //     { id: uuidv4(), title: "The third mission", details: "Details of the third mission", iscompleted: false }
-    // ];
-
-    // const [todos, setTodos] = useState(initialTodos); //at the app 
-
-// use destructuring 
-    // const value = useContext(TodosContext)
-    // value.todos
-    // value.setTodos
-    
-    const  {  todos,setTodos} = useContext(TodosContext)
-
+    const { todos , setTodos } = useContext(TodosContext)
     const [titleInput, setTitleInput] = useState("");
-
-
-    // to todo
-    // function handlChangeClick(todoId) {
-    //     const updatedTodos = todos.map((t) => {
-    //         if (t.id == todoId) {
-
-    //             // if (t.iscompleted == true) {
-    //             //     t.iscompleted = false;
-    //             // } else {
-    //             //     t.iscompleted = true
-    //             // }
-    //             t.iscompleted =!t.iscompleted
-
-    //         }
-    //         return t;
-    //     })
-    //     setTodos(updatedTodos)
-    // }
-
-
-
-
     const handleAddClick = () => {
-
         const newTodo = {
             id: uuidv4(),
             title: titleInput,
             details: "",
             iscompleted: false
         }
-
         setTodos([...todos, newTodo])
 
         setTitleInput("")
@@ -90,7 +51,7 @@ function TodoList() {
             // Send everything as an item
             todo={task}
 
-            // handlChack={handlChangeClick}
+        // handlChack={handlChangeClick}
 
         />
     ))

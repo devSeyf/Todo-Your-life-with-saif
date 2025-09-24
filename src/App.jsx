@@ -36,7 +36,7 @@ function App() {
         justifyContent: "center",
         alignItems: "center",
         minHeight: "100vh", 
-         marginTop:"50px"
+        marginTop:"50px"
       }}
     >
       <TodosContext.Provider value={{todos,setTodos }} > 

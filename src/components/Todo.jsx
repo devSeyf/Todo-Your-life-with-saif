@@ -1,5 +1,5 @@
+import React, { useContext, useState } from 'react';
 
-import React, { useContext } from 'react';
 import Card from '@mui/material/Card';
 import Typography from '@mui/material/Typography';
 import CardContent from '@mui/material/CardContent';
@@ -15,26 +15,69 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import { TodosContext } from "../contexts/TodosContext";
 
 
+// MODEL DIALOG
+import Button from '@mui/material/Button';
+import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
+import DialogContentText from '@mui/material/DialogContentText';
+import DialogTitle from '@mui/material/DialogTitle';
+
+
+
 function Todo({ todo }) {
     const { todos, setTodos } = useContext(TodosContext)
+    const [ showDeleteDialog, setShowDeleteDialog ] = useState(false)
 
-    // old props function
-    // function handlChangeClick() {
-    //     handlChack(todo.id)
-
-    // }
-    function handlChangeClick() {
-        const updatedTodos = todos.map((t) => {
-            if (t.id == todo) {t.iscompleted = !t.iscompleted}
-                 return t;
-        })
-        setTodos(updatedTodos)
+    // EVENT HANDLERS
+    function handleChangeClick() {
+        const updatedTodos = todos.map((t) =>
+            t.id === todo.id ? { ...t, iscompleted: !t.iscompleted } : t
+        );
+        setTodos(updatedTodos);
     }
 
 
+  function handleDeleteClick() {
+    setShowDeleteDialog(true);
+  }
+  function handleClose() {
+    setShowDeleteDialog(false);
+  }
+  function handleDeleteConfirm() {
+    const updatedTodos = todos.filter((t)=> {
+        return t.id !=todo.id
+    })
+    setTodos(updatedTodos)
+}
 
+    // EVENT HANDLERS
     return (
         <>
+            {/* DELETE MODAL */}
+            <Dialog
+                open={showDeleteDialog}
+                onClose={handleClose}
+                aria-labelledby="alert-dialog-title"
+                aria-describedby="alert-dialog-description"
+            >
+                <DialogTitle id="alert-dialog-title">
+                    Are you sure you want to delete the task?
+                </DialogTitle>
+                <DialogContent>
+                    <DialogContentText id="alert-dialog-description">
+                        You cannot undo the deletion once it is completed.
+                    </DialogContentText>
+                </DialogContent>
+                <DialogActions>
+                    <Button onClick={handleClose} >No </Button>
+                    <Button autoFocus onClick={handleDeleteConfirm}>
+                        Yes
+                    </Button>
+                </DialogActions>
+            </Dialog>
+            {/* DELETE MODAL */}
+
             <Card
                 className='todoCard'
                 sx={{
@@ -56,12 +99,12 @@ function Todo({ todo }) {
 
                             {/* START CHECK ICON BUTTON */}
                             <IconButton onClick={() => {
-                                handlChangeClick();
+                                handleChangeClick();
                             }}
                                 className='iconButton' aria-label="Check" style={{
                                     color: todo.iscompleted ? "white" : "#8bc34a",
                                     backgroundColor: todo.iscompleted ? "#8bc34a" : "white",
-                                    border: "soild #8bc34a 3px"
+                                    border: "solid #8bc34a 3px"
                                 }}>
                                 <CheckIcon />
                             </IconButton>
@@ -70,16 +113,23 @@ function Todo({ todo }) {
 
 
                             <IconButton className='iconButton' aria-label="Edit" style={{
-                                color: "#1769aa", backgroundColor: "white", border: "soild #1769aa 3px"
+                                color: "#1769aa", backgroundColor: "white", border: "solid #1769aa 3px"
                             }}>
                                 <EditIcon />
                             </IconButton>
 
 
-
+                            {/* DELETE BUTTON */}
                             <IconButton className='iconButton' aria-label="Delete" style={{
-                                color: "#b23c17", backgroundColor: "white", border: "soild #b23c17 3px"
-                            }}>
+                                color: "#b23c17", backgroundColor: "white", border: "solid #b23c17 3px"
+                            }}
+                                onClick={handleDeleteClick}
+                            >
+                                {/* DELETE BUTTON */}
+
+
+
+
                                 <DeleteIcon />
                             </IconButton>
 
